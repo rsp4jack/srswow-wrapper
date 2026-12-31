@@ -1,5 +1,8 @@
 # SRSWOW Wrapper
 
+> [!NOTE]
+> This project is 100% AI-generated, but it works pretty well. Enjoy it.
+
 An unofficial, experimental Windows audio effect wrapper for four SRS audio engines, available in **CLAP**, **VST3**, and **VST2 (2.4)** formats. All three formats share the same engine selection, 84 host parameters, state format, and Win32 editor.
 
 Stereo in, stereo out, float32 processing. Sample rate follows the host.
