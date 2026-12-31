@@ -1403,10 +1403,10 @@ static bool cmd_gui_test(Vst3Instance *inst) {
    check(view->setFrame(frame) == kResultOk, "view setFrame");
    ViewRect size{};
    check(view->getSize(&size) == kResultOk && size.getWidth() >= 720 &&
-             size.getHeight() >= 760 && size.getHeight() > 0 &&
+             size.getHeight() >= 800 && size.getHeight() > 0 &&
              std::fabs(static_cast<double>(size.getWidth()) /
                            static_cast<double>(size.getHeight()) -
-                       720.0 / 760.0) < 0.02,
+                       720.0 / 800.0) < 0.02,
          "view size %dx%d", size.getWidth(), size.getHeight());
 
    WNDCLASSW wc;
@@ -1425,7 +1425,9 @@ static bool cmd_gui_test(Vst3Instance *inst) {
       check(editor && panel, "embedded parameter panel present");
       const std::wstring kExpectedAbout =
           L"SRS DLLs \u00A9 2006 SRS Labs, Inc. FOCUS, TruBass, WOW HD, SRS and the (o) symbols "
-          L"are trademarks or registered trademarks of SRS Labs, Inc.";
+          L"are trademarks or registered trademarks of SRS Labs, Inc. This unofficial project is not "
+          L"affiliated with, endorsed by, or supported by SRS Labs, DTS, Realtek, or any other rights "
+          L"holder.";
       HWND about = find_control_id(editor, 1007);
       check(about && control_text(about) == kExpectedAbout,
             "About notice has the exact SRS copyright and trademark text");

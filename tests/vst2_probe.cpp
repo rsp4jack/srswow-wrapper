@@ -32,7 +32,7 @@ using namespace srs;
 
 static constexpr int kProbeTotalParams = 84;
 static constexpr int kProbeGuiWidth = 720;
-static constexpr int kProbeGuiHeight = 760;
+static constexpr int kProbeGuiHeight = 800;
 
 static int g_failures = 0;
 static bool g_verbose = false;

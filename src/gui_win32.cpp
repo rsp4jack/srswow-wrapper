@@ -94,7 +94,9 @@ const wchar_t *const kPanelClass = L"SRSWOWWrapperParamPanel";
 const wchar_t *const kWindowTitle = L"SRSWOW Wrapper";
 const wchar_t *const kAboutText =
     L"SRS DLLs \u00A9 2006 SRS Labs, Inc. FOCUS, TruBass, WOW HD, SRS and the (o) symbols "
-    L"are trademarks or registered trademarks of SRS Labs, Inc.";
+    L"are trademarks or registered trademarks of SRS Labs, Inc. This unofficial project is not "
+    L"affiliated with, endorsed by, or supported by SRS Labs, DTS, Realtek, or any other rights "
+    L"holder.";
 
 enum ControlId {
    IDC_ENGINE_COMBO = 1001,
@@ -798,14 +800,14 @@ void create_controls(Gui *g) {
                                   IDC_STATUS_EDIT);
 
    g->grp_about = create_control(g, g->hwnd, L"BUTTON", L"About", BS_GROUPBOX, 0, S(12), S(684),
-                                 S(kGuiWidth - 24), S(68), 0);
+                                 S(kGuiWidth - 24), S(100), 0);
    g->bmp_srs = create_control(g, g->hwnd, L"STATIC", L"", SS_BITMAP | SS_CENTERIMAGE, 0, S(24),
                                S(703), S(120), S(38), IDC_ABOUT_LOGO);
    if (g->bmp_srs)
       SendMessageW(g->bmp_srs, STM_SETIMAGE, IMAGE_BITMAP,
                    reinterpret_cast<LPARAM>(g->srs_bitmap));
    g->lbl_about = create_control(g, g->hwnd, L"STATIC", kAboutText, SS_LEFT, 0, S(156), S(696),
-                                 S(544), S(50), IDC_ABOUT_TEXT);
+                                 S(544), S(78), IDC_ABOUT_TEXT);
 }
 
 void populate_combos(Gui *g) {

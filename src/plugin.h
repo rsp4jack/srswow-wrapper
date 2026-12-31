@@ -32,7 +32,7 @@ bool gui_is_api_supported_win32(const char *api, bool is_floating);
 
 constexpr int kTotalParams = 1 + 15 + 13 + 29 + 11 + 15; /* Engine + all engine params = 84 */
 constexpr uint32_t kGuiWidth = 720;
-constexpr uint32_t kGuiHeight = 760;
+constexpr uint32_t kGuiHeight = 800;
 void gui_shutdown_win32();
 
 class Plugin {

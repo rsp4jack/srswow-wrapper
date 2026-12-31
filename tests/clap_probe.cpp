@@ -88,10 +88,14 @@ static std::wstring control_class(HWND hwnd) {
 }
 
 static std::wstring control_text(HWND hwnd) {
-   wchar_t buf[256] = {};
-   if (!hwnd || !GetWindowTextW(hwnd, buf, 255))
+   if (!hwnd)
       return std::wstring();
-   return std::wstring(buf);
+   int n = GetWindowTextLengthW(hwnd);
+   if (n <= 0)
+      return std::wstring();
+   std::vector<wchar_t> buf(static_cast<size_t>(n) + 1, L'\0');
+   GetWindowTextW(hwnd, buf.data(), n + 1);
+   return std::wstring(buf.data(), static_cast<size_t>(n));
 }
 
 struct TipFind {
@@ -1341,12 +1345,12 @@ static bool cmd_selftest(LoadedPlugin *lp, const char *wav_path) {
             uint32_t sw = 0, sh = 0;
             bool s15 = lp->gui->set_scale(lp->plugin, 1.5);
             bool g15 = lp->gui->get_size(lp->plugin, &sw, &sh);
-            check(s15 && g15 && sw == 1080 && sh == 1140,
+            check(s15 && g15 && sw == 1080 && sh == 1200,
                   "GUI set_scale(1.5) -> %ux%u", sw, sh);
             uint32_t nw = 0, nh = 0;
             bool s10 = lp->gui->set_scale(lp->plugin, 1.0);
             bool g10 = lp->gui->get_size(lp->plugin, &nw, &nh);
-            check(s10 && g10 && nw == 720 && nh == 760,
+            check(s10 && g10 && nw == 720 && nh == 800,
                   "GUI set_scale(1.0) -> %ux%u", nw, nh);
          }
          lp->gui->destroy(lp->plugin);
@@ -1428,7 +1432,9 @@ static bool cmd_gui_test(LoadedPlugin *lp) {
 
       const std::wstring kExpectedAbout =
           L"SRS DLLs \u00A9 2006 SRS Labs, Inc. FOCUS, TruBass, WOW HD, SRS and the (o) symbols "
-          L"are trademarks or registered trademarks of SRS Labs, Inc.";
+          L"are trademarks or registered trademarks of SRS Labs, Inc. This unofficial project is not "
+          L"affiliated with, endorsed by, or supported by SRS Labs, DTS, Realtek, or any other rights "
+          L"holder.";
       HWND about = find_control_id(editor, 1007);
       check(about && control_text(about) == kExpectedAbout,
             "About notice has the exact SRS copyright and trademark text");
